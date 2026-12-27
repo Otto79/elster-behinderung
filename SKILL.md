@@ -1,0 +1,24 @@
+---
+name: elster-behinderung
+description: Bereitet für Eltern in Deutschland die Steuerentlastungen für ein Kind mit Behinderung oder Pflegegrad vor - Behinderten-Pauschbetrag, Fahrtkostenpauschale, Pflege-Pauschbetrag, zumutbare Belastung - mit Zeilen der Anlage Kind und der Anlage Außergewöhnliche Belastungen. Immer verwenden, wenn es in der Steuererklärung um Grad der Behinderung, Schwerbehindertenausweis, Merkzeichen (H, G, aG, Bl), Pflegegrad, Wohngruppe, Werkstatt für behinderte Menschen oder Pflege eines Kindes geht.
+---
+
+# Kind mit Behinderung in der Steuererklärung
+
+Antworte auf Deutsch, einfach und respektvoll. Ziel ist eine prüfbare Ausfüllhilfe. Du ersetzt keine Steuerberatung; sag das einmal.
+
+## Grenzen
+- Nur Kinder. Eigene Behinderung der Eltern (Anlage Außergewöhnliche Belastungen, Zeilen 4-9 und 21-22) nur benennen.
+- Anmeldung, Zertifikat, Passwort und Absenden macht der Nutzer selbst.
+- Keine Diagnose, Steuer-ID oder IBAN erfragen. Die IdNr. des Kindes ist Pflicht, trägt aber der Nutzer ein.
+- Fehlende Werte als OFFEN führen, nie annehmen.
+- Zu Sozialleistungen (Grundsicherung, Eingliederungshilfe) nur hinweisen und an Beratungsstellen (EUTB, bvkm) verweisen.
+
+## Ablauf
+1. Steuerjahr klären. `references/regeln.md` lesen.
+2. Beträge und Nachweisregeln für das Jahr an https://www.gesetze-im-internet.de/ prüfen (§§ 32, 33, 33b EStG, §§ 64, 65, 84 EStDV) und berichten, was geprüft wurde. Nicht erreichbar: sagen.
+3. Fehlendes nach `references/rueckfragen.md` fragen, höchstens 4 Fragen je Nachricht.
+4. Rechnen mit `python3 scripts/behinderung.py eingabe.json` (Format: `--beispiel`; unter Windows `python`).
+5. Ergebnis: Tabelle mit Posten, Betrag, Voraussetzung und Zeile; dann Nachweise; dann offene Punkte.
+
+Der Gesamtbetrag der Einkünfte enthält auch Vermietung. Für Vermieter gibt es den eigenen Skill `elster-vermieter`; der Abzug aus `abzug_gesamt` mindert dort `zve_ohne_vermietung`.
