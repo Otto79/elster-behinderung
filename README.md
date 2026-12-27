@@ -33,6 +33,8 @@ Benötigt Claude Code und Python 3, keine weiteren Pakete.
 ## Benutzen
 Zum Beispiel schreiben: „Meine Tochter hat einen Schwerbehindertenausweis. Was kann ich in der Steuererklärung 2025 eintragen?“
 
+Nachweise kannst du als Kopien in einen eigenen Ordner legen und den Pfad nennen oder als Foto, Screenshot oder PDF in den Chat einfügen. Oft reicht es, Grad, Merkzeichen und Pflegegrad zu tippen.
+
 Nur rechnen, ohne Claude (unter Windows `python` statt `python3`):
 
 ```
@@ -41,7 +43,7 @@ python3 scripts/behinderung.py eingabe.json
 ```
 
 ## Datenschutz
-- Was Claude liest, wird zur Verarbeitung an Anthropic übertragen. Diagnosen, Steuer-ID und IBAN sind nicht nötig: vorher schwärzen.
+- Was Claude liest, wird zur Verarbeitung an Anthropic übertragen. Diagnosen, Name des Kindes, Steuer-ID und IBAN sind nicht nötig: vorher schwärzen.
 - Nie echte Ausweise, Bescheide oder Gesundheitsdaten in Issues, Forks oder Pull Requests hochladen.
 
 ## Fehler melden

@@ -17,8 +17,14 @@ Antworte auf Deutsch, einfach und respektvoll. Ziel ist eine prüfbare Ausfüllh
 ## Ablauf
 1. Steuerjahr klären. `references/regeln.md` lesen.
 2. Beträge und Nachweisregeln für das Jahr an https://www.gesetze-im-internet.de/ prüfen (§§ 32, 33, 33b EStG, §§ 64, 65, 84 EStDV) und berichten, was geprüft wurde. Nicht erreichbar: sagen.
-3. Fehlendes nach `references/rueckfragen.md` fragen, höchstens 4 Fragen je Nachricht.
-4. Rechnen mit `python3 scripts/behinderung.py eingabe.json` (Format: `--beispiel`; unter Windows `python`).
-5. Ergebnis: Tabelle mit Posten, Betrag, Voraussetzung und Zeile; dann Nachweise; dann offene Punkte.
+3. Übergabe der Nachweise von dir aus anbieten, der Nutzer wählt:
+   - Ordner (gut bei vielen Belegen): Kopien in einen eigenen Ordner legen und den Pfad nennen; hier direkt lesen, Originale nicht verändern. Nie in den Skill-Ordner.
+   - Chat (gut bei wenigen): Fotos, Screenshots oder PDFs einfügen.
+   - Oder Werte selbst tippen; Grad, Merkzeichen und Pflegegrad reichen oft.
+   Dabei sagen: Was gelesen wird, geht zur Verarbeitung an Anthropic. Diagnosen, Name des Kindes, Steuer-ID und IBAN vorher schwärzen. Nichts davon auf andere Dienste hochladen.
+   Hilfreich: Ausweis (beide Seiten) oder Feststellungsbescheid, Pflegegrad-Bescheid, Belege über selbst getragene Kosten und Erstattungen, Schulgeld, letzter Steuerbescheid.
+4. Fehlendes nach `references/rueckfragen.md` fragen, höchstens 4 Fragen je Nachricht.
+5. Rechnen mit `python3 scripts/behinderung.py eingabe.json` (Format: `--beispiel`; unter Windows `python`).
+6. Ergebnis: Tabelle mit Posten, Betrag, Voraussetzung und Zeile; dann Nachweise; dann offene Punkte.
 
 Der Gesamtbetrag der Einkünfte enthält auch Vermietung. Für Vermieter gibt es den eigenen Skill `elster-vermieter`; der Abzug aus `abzug_gesamt` mindert dort `zve_ohne_vermietung`.
