@@ -42,6 +42,41 @@ python3 scripts/behinderung.py --beispiel > eingabe.json
 python3 scripts/behinderung.py eingabe.json
 ```
 
+## Welche Seiten freigeben?
+Claude fragt beim ersten Abruf einer Seite nach. Für diesen Skill reichen diese Adressen:
+
+| Adresse | Wofür | Nötig? |
+|---|---|---|
+| `www.gesetze-im-internet.de` | Gesetzestexte | ja |
+| `esth.bundesfinanzministerium.de` | Amtliches Einkommensteuer-Handbuch | empfohlen |
+| `www.bundesfinanzministerium.de` | Schreiben des Finanzministeriums | empfohlen |
+| `www.bundesfinanzhof.de` | Urteile des Bundesfinanzhofs | empfohlen |
+| `www.recht.bund.de` | Bundesgesetzblatt: neue Gesetze | empfohlen |
+| `www.formulare-bfinv.de` | Amtliche Vordrucke mit Zeilennummern | empfohlen |
+| `www.teilhabeberatung.de` | Kostenlose Beratung (EUTB) | nur bei Bedarf |
+| `www.elster.de` | Nur wenn Claude im Browser ausfüllen soll | nur bei Bedarf |
+
+Fehlt der Zugriff, sagt Claude, dass die Beträge nicht am Gesetz geprüft wurden. Alles andere kannst du ablehnen. Die Seiten werden nur gelesen, deine Daten gehören dort nicht hin.
+
+`www.elster.de` am besten jedes Mal einzeln erlauben, nie dauerhaft. Manche Claude-Versionen sperren die Seite ganz; dann trägst du die Werte selbst ein. Anmelden und Absenden machst immer du.
+
+**Damit Claude Code nicht jedes Mal fragt**, diese Regeln in `~/.claude/settings.json` ergänzen (Windows: `%USERPROFILE%\.claude\settings.json`). Steht dort schon etwas, nur die Zeilen in die vorhandene Liste `allow` übernehmen:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.gesetze-im-internet.de)",
+      "WebFetch(domain:esth.bundesfinanzministerium.de)",
+      "WebFetch(domain:www.bundesfinanzministerium.de)",
+      "WebFetch(domain:www.bundesfinanzhof.de)",
+      "WebFetch(domain:www.recht.bund.de)",
+      "WebFetch(domain:www.formulare-bfinv.de)"
+    ]
+  }
+}
+```
+
 ## Datenschutz
 - Was Claude liest, wird zur Verarbeitung an Anthropic übertragen. Diagnosen, Name des Kindes, Steuer-ID und IBAN sind nicht nötig: vorher schwärzen.
 - Nie echte Ausweise, Bescheide oder Gesundheitsdaten in Issues, Forks oder Pull Requests hochladen.

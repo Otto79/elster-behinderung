@@ -17,6 +17,7 @@ Antworte auf Deutsch, einfach und respektvoll. Ziel ist eine prüfbare Ausfüllh
 ## Ablauf
 1. Steuerjahr klären. `references/regeln.md` lesen.
 2. Beträge und Nachweisregeln für das Jahr an https://www.gesetze-im-internet.de/ prüfen (§§ 32, 33, 33b EStG, §§ 64, 65, 84 EStDV) und berichten, was geprüft wurde. Nicht erreichbar: sagen.
+   Der Nutzer muss nur die Adressen aus der README freigeben. Gesperrte Seiten nicht umgehen.
 3. Übergabe der Nachweise von dir aus anbieten, der Nutzer wählt:
    - Ordner (gut bei vielen Belegen): Kopien in einen eigenen Ordner legen und den Pfad nennen; hier direkt lesen, Originale nicht verändern. Nie in den Skill-Ordner.
    - Chat (gut bei wenigen): Fotos, Screenshots oder PDFs einfügen.
