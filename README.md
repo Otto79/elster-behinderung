@@ -22,7 +22,7 @@ Der Skill fragt die Voraussetzungen ab, rechnet und nennt die Zeilen der Anlage 
 - Das Eintragen ist nicht in Mein ELSTER erprobt
 
 ## Installation
-Benötigt Claude Code und Python 3, keine weiteren Pakete.
+Benötigt Claude Code und Python 3, keine weiteren Pakete. Ohne Claude: siehe [LM Studio oder Ollama](#ohne-claude-lm-studio-oder-ollama-mit-gemma-oder-qwen).
 
 1. Auf dieser Seite **Code → Download ZIP** wählen und entpacken.
 2. Den Ordner in `elster-behinderung` umbenennen und hierhin legen:
@@ -77,12 +77,42 @@ Fehlt der Zugriff, sagt Claude, dass die Beträge nicht am Gesetz geprüft wurde
 }
 ```
 
+## Ohne Claude: LM Studio oder Ollama mit Gemma oder Qwen
+`scripts/lokal.py` nutzt den Skill mit einem Modell auf deinem Rechner. **Belege und Angaben bleiben dort.** Benötigt nur Python 3 und eines der beiden Programme.
+
+| | [LM Studio](https://lmstudio.ai/) | [Ollama](https://ollama.com/) |
+|---|---|---|
+| Modell laden | in der App nach Gemma 4 12B oder Qwen 3.5 9B suchen | `ollama pull gemma4:12b` oder `ollama pull qwen3.5:9b` |
+| Vorbereiten | Kontextlänge auf mindestens 32768 stellen, Modell laden, `lms server start` | nichts, das Programm stellt den Kontext selbst ein |
+| Starten | `python3 scripts/lokal.py --server lmstudio` | `python3 scripts/lokal.py --server ollama` |
+
+Unter Windows `python` statt `python3`. Belege: `--belege ORDNER` (PNG, JPG, TXT, CSV; PDF nur mit installiertem `pdftotext`). Bestimmtes Modell: `--modell NAME`. Beenden: `ende`.
+
+**Größe:** Diese beiden Modelle sind etwa 7 bis 8 GB groß; am besten passt das Modell ganz in den Speicher der Grafikkarte. Größere Modelle (`gemma4:26b`, `qwen3.6:27b`) brauchen deutlich mehr. Andere Programme auf der Grafikkarte, etwa Spiele, machen es sehr langsam.
+
+**So geht es:** Angaben in eigenen Worten schreiben, dann `rechnen` eintippen. Das Modell überträgt deine Angaben in ein Formular, du prüfst es, und das Programm rechnet. Stimmt etwas nicht: `nein`, Fehler beschreiben, wieder `rechnen`.
+
+**Kleine Modelle ordnen Angaben falsch zu und erfinden Zahlen.** Deshalb:
+- Gerechnet wird nie vom Modell und erst, wenn du jede Zeile des Formulars mit `ja` bestätigt hast. **Lies es genau, das ist die wichtigste Prüfung.**
+- Das Programm markiert Zahlen, die du nicht genannt hast, sowie unmögliche Werte und zeigt Änderungen seit dem letzten Mal.
+- Antworten mit Beträgen, die weder von dir noch aus einem Beleg oder dem Rechner stammen, zeigt es nicht an. Nach dem Lesen von Bildern ist diese Sperre aus. Falsche Aussagen oder Zeilennummern im Text erkennt es nicht: Es gilt nur „Ergebnis des Rechners“.
+- Cloud-Modelle und fremde Server werden abgelehnt. Im Internet liest es nur die sechs amtlichen Adressen oben (ohne ELSTER und Beratung).
+- Änderungen im Steuerrecht prüfst du selbst auf den Seiten oben.
+
+**Stand der Erprobung (Dezember 2026):** Unter Windows mit Gemma 4 12B in LM Studio an wenigen erfundenen Fällen getestet. Die Ergebnisse stimmten. Qwen und Ollama sind eingebaut, aber noch nicht mit echten Modellen getestet.
+
+### Claude Code mit lokalem Modell
+Wer Claude Code installiert hat, kann es stattdessen mit dem lokalen Modell verbinden. Dann gelten die Sperren oben **nicht**, und die Modelle brauchen viel mehr Kontext (Ollama empfiehlt [mindestens 64.000](https://docs.ollama.com/integrations/claude-code)). Nicht erprobt.
+
+- Ollama: `ollama launch claude` und ein Modell **ohne** `cloud` im Namen wählen
+- LM Studio: `ANTHROPIC_BASE_URL=http://localhost:1234` und `ANTHROPIC_AUTH_TOKEN=lmstudio` setzen, dann `claude --model NAME` ([Anleitung](https://lmstudio.ai/docs/integrations/claude-code))
+
 ## Datenschutz
-- Was Claude liest, wird zur Verarbeitung an Anthropic übertragen. Diagnosen, Name des Kindes, Steuer-ID und IBAN sind nicht nötig: vorher schwärzen.
+- Was Claude liest, wird zur Verarbeitung an Anthropic übertragen. Mit `lokal.py` nicht. Diagnosen, Name des Kindes, Steuer-ID und IBAN sind nicht nötig: vorher schwärzen.
 - Nie echte Ausweise, Bescheide oder Gesundheitsdaten in Issues, Forks oder Pull Requests hochladen.
 
 ## Fehler melden
-Bitte mit Rechtsgrundlage und erfundenen Zahlen. Test: `python3 tests/test_behinderung.py`
+Bitte mit Rechtsgrundlage und erfundenen Zahlen. Tests: `python3 tests/test_behinderung.py` und `python3 tests/test_lokal.py`
 
 Vermietest du auch? Dafür gibt es [elster-vermieter](https://github.com/Otto79/elster-vermieter).
 

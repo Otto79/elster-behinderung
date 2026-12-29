@@ -22,7 +22,7 @@ Antworte auf Deutsch, einfach und respektvoll. Ziel ist eine prüfbare Ausfüllh
    - Ordner (gut bei vielen Belegen): Kopien in einen eigenen Ordner legen und den Pfad nennen; hier direkt lesen, Originale nicht verändern. Nie in den Skill-Ordner.
    - Chat (gut bei wenigen): Fotos, Screenshots oder PDFs einfügen.
    - Oder Werte selbst tippen; Grad, Merkzeichen und Pflegegrad reichen oft.
-   Dabei sagen: Was gelesen wird, geht zur Verarbeitung an Anthropic. Diagnosen, Name des Kindes, Steuer-ID und IBAN vorher schwärzen. Nichts davon auf andere Dienste hochladen.
+   Dabei sagen: Was gelesen wird, geht zur Verarbeitung an Anthropic (nicht bei einem lokalen Modell). Diagnosen, Name des Kindes, Steuer-ID und IBAN vorher schwärzen. Nichts davon auf andere Dienste hochladen.
    Hilfreich: Ausweis (beide Seiten) oder Feststellungsbescheid, Pflegegrad-Bescheid, Belege über selbst getragene Kosten und Erstattungen, Schulgeld, letzter Steuerbescheid.
 4. Fehlendes nach `references/rueckfragen.md` fragen, höchstens 4 Fragen je Nachricht.
 5. Rechnen mit `python3 scripts/behinderung.py eingabe.json` (Format: `--beispiel`; unter Windows `python`).
